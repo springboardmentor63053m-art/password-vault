@@ -30,12 +30,6 @@ export default function Navbar({ activeView, setActiveView, currentUser, onLogou
                 <i className="fa-solid fa-user-plus"></i> Register
               </button>
               <button
-                className={`nav-link-btn preview-badge ${activeView === 'vault' ? 'active' : ''}`}
-                onClick={() => setActiveView('vault')}
-              >
-                <i className="fa-solid fa-vault"></i> Vault Demo
-              </button>
-              <button
                 className={`nav-link-btn admin-link ${activeView === 'admin' ? 'active' : ''}`}
                 onClick={() => setActiveView('admin')}
               >
@@ -49,6 +43,12 @@ export default function Navbar({ activeView, setActiveView, currentUser, onLogou
                 onClick={() => setActiveView('vault')}
               >
                 <i className="fa-solid fa-vault"></i> My Vault
+              </button>
+              <button
+                className={`nav-link-btn ${activeView === 'graphite' ? 'active' : ''}`}
+                onClick={() => setActiveView('graphite')}
+              >
+                <i className="fa-solid fa-layer-group"></i> Graphite UI
               </button>
               <button
                 className={`nav-link-btn admin-link ${activeView === 'admin' ? 'active' : ''}`}

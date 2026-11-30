@@ -4,6 +4,7 @@ import Login from './components/Login';
 import Register from './components/Register';
 import UserDashboard from './components/UserDashboard';
 import AdminDashboard from './admin/AdminDashboard';
+import EncryptedGraphiteVault from './components/graphite-vault/EncryptedGraphiteVault';
 import { getStoredAuth, logoutUser } from './services/api';
 import { checkIsAdmin, clearAdminSession } from './admin/adminApi';
 import './App.css';
@@ -72,7 +73,27 @@ export default function App() {
         )}
 
         {activeView === 'vault' && (
-          <UserDashboard currentUser={currentUser} onLogout={handleLogout} />
+          currentUser ? (
+            <UserDashboard currentUser={currentUser} onLogout={handleLogout} />
+          ) : (
+            <Login
+              onLoginSuccess={handleLoginSuccess}
+              onNavigateRegister={() => setActiveView('register')}
+              onNavigateAdmin={() => setActiveView('admin')}
+            />
+          )
+        )}
+
+        {activeView === 'graphite' && (
+          currentUser ? (
+            <EncryptedGraphiteVault />
+          ) : (
+            <Login
+              onLoginSuccess={handleLoginSuccess}
+              onNavigateRegister={() => setActiveView('register')}
+              onNavigateAdmin={() => setActiveView('admin')}
+            />
+          )
         )}
 
         {activeView === 'admin' && (
